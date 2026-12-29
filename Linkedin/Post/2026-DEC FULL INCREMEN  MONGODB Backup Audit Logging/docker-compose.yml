@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  mongodb1:
+    image: mongo:6.0
+    container_name: mongodb1
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data1:/data/db
+      - mongo_config1:/data/configdb
+      - ./mongo-keyfile:/data/keyfile  # Mount keyfile
+    command: ["mongod", "--replSet", "rs0", "--bind_ip", "0.0.0.0", "--keyFile", "/data/keyfile"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+
+  mongodb2:
+    image: mongo:6.0
+    container_name: mongodb2
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data2:/data/db
+      - mongo_config2:/data/configdb
+      - ./mongo-keyfile:/data/keyfile  # Mount keyfile
+    command: ["mongod", "--replSet", "rs0", "--bind_ip", "0.0.0.0", "--keyFile", "/data/keyfile"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+
+  mongodb3:
+    image: mongo:6.0
+    container_name: mongodb3
+    restart: always
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_data3:/data/db
+      - mongo_config3:/data/configdb
+      - ./mongo-keyfile:/data/keyfile  # Mount keyfile
+    command: ["mongod", "--replSet", "rs0", "--bind_ip", "0.0.0.0", "--keyFile", "/data/keyfile"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+
+volumes:
+  mongo_data1:
+  mongo_config1:
+  mongo_data2:
+  mongo_config2:
+  mongo_data3:
+  mongo_config3:
+
+
